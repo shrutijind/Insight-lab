@@ -90,37 +90,48 @@
 
 .quiz-progress-container {
   width: min(100%, 48rem);
-  margin-inline: auto;
+  margin: 0 auto 1.75rem;
 }
 
-.progress {
-  height: 1.5rem;
-  overflow: hidden;
-  background-color: rgba(245, 246, 244, 0.14);
-  border: 1px solid rgba(103, 232, 249, 0.25);
+.quiz-progress-header {
+  gap: 1rem;
+}
+
+.quiz-progress-label {
+  color: rgba(245, 246, 244, 0.7);
+  font-family: var(--font-utility);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.quiz-progress {
+  height: 0.85rem;
+  background-color: rgba(245, 246, 244, 0.08);
+  border: 1px solid rgba(103, 232, 249, 0.18);
   border-radius: 999px;
+  overflow: hidden;
 }
 
-.progress-bar {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-aqua),
-    var(--color-accent-sky)
-  );
+.quiz-progress .progress-bar,
+.progress .progress-bar {
+  background: linear-gradient(90deg, var(--color-accent-aqua), var(--color-accent-sky));
   color: var(--color-primary-dark);
-  font-family: var(--font-display);
+  font-family: var(--font-utility);
+  font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
   transition: width 0.4s ease;
 }
 
 #question-counter {
   font-family: var(--font-display);
   color: var(--color-primary-light);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-bar {
+  .quiz-progress .progress-bar,
+  .progress .progress-bar {
     transition: none;
   }
 }

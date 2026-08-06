@@ -18,6 +18,7 @@ const quizScreen = $id("quiz-screen");
 const startAssessmentButton = $id("start-assessment-button");
 const quizHeading = $id("quiz-heading");
 const questionCounter = $id("question-counter");
+const progressValue = $id("progress-value");
 const progressBar = $id("progress-bar");
 const quizProgressContainer = $id("quiz-progress-container");
 const homeLogo = $id("home-logo");
@@ -50,18 +51,26 @@ if (startAssessmentButton) {
   startAssessmentButton.addEventListener("click", startAssessment);
 }
 
-function updateProgress(index) {
+function updateProgress(answeredQuestions) {
   const totalQuestions = getQuestionCount();
-  if (!questionCounter || !progressBar || totalQuestions === 0) {
+
+  if (!progressBar || totalQuestions === 0) {
     return;
   }
 
-  const currentQuestionNumber = index + 1;
-  const progressPercentage = (currentQuestionNumber / totalQuestions) * 100;
+  const completedQuestions = Math.max(0, Math.min(answeredQuestions, totalQuestions));
+  const currentQuestionNumber = Math.min(completedQuestions + 1, totalQuestions);
+  const progressPercentage = (completedQuestions / totalQuestions) * 100;
 
-  questionCounter.textContent = `Question ${currentQuestionNumber} of ${totalQuestions}`;
+  if (questionCounter) {
+    questionCounter.textContent = `Question ${currentQuestionNumber} of ${totalQuestions}`;
+  }
+
   progressBar.style.width = `${progressPercentage}%`;
   progressBar.textContent = `${Math.round(progressPercentage)}%`;
+  if (progressValue) {
+    progressValue.textContent = `${Math.round(progressPercentage)}%`;
+  }
   progressBar.setAttribute(
     "aria-valuenow",
     String(Math.round(progressPercentage)),
@@ -79,6 +88,8 @@ function startQuiz() {
   }
 
   initializeQuiz();
+
+  updateProgress(0);
   renderQuestion();
 }
 
@@ -88,7 +99,9 @@ function renderQuestion() {
   if (!main || !question) return;
 
   const currentIndex = getCurrentIndex();
-  updateProgress(currentIndex);
+  if (questionCounter) {
+    questionCounter.textContent = `Question ${currentIndex + 1} of ${getQuestionCount()}`;
+  }
 
   let optionsHtml = "";
   for (let i = 0; i < question.options.length; i++) {
@@ -126,16 +139,23 @@ function renderQuestion() {
 
 function handleAnswer(ansId) {
   const result = answerCurrentQuestion(ansId);
+
+  updateProgress(getCurrentIndex());
+
   if (result.next) {
     renderQuestion();
   } else {
     showResults();
   }
 }
-
 function showResults() {
   if (quizProgressContainer) {
     quizProgressContainer.hidden = true;
+  }
+  if (progressBar) {
+    progressBar.style.width = "100%";
+    progressBar.textContent = "100%";
+    progressBar.setAttribute("aria-valuenow", "100");
   }
   const main = $id("quiz-content");
   if (!main) return;
@@ -159,7 +179,7 @@ function showResults() {
 
   main.innerHTML = `
     <section class="quiz-card">
-      <h2>Results</h2>
+      <h2 id="results-heading" tabindex="-1">Results</h2>
       <p><strong>Overall:</strong> ${overallLabel}</p>
       <div>
         <h3>Scores</h3>
@@ -172,6 +192,15 @@ function showResults() {
       <button id="restart-quiz" class="btn btn-primary mt-3">Restart</button>
     </section>
   `;
+
+  if (quizScreen) {
+    quizScreen.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const resultsHeading = $id("results-heading");
+  if (resultsHeading) {
+    resultsHeading.focus();
+  }
 
   const restart = $id("restart-quiz");
   if (restart) restart.addEventListener("click", startQuiz);

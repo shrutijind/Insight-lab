@@ -164,43 +164,23 @@
 
     <!-- Quiz Section -->
 
-    <section
-  id="quiz-screen"
-  class="container py-5"
-  aria-labelledby="quiz-heading"
-  hidden
->
-  <h2 id="quiz-heading" tabindex="-1">Personality assessment</h2>
+    <section id="quiz-screen" class="container py-5" aria-labelledby="quiz-heading" hidden>
+      <h2 id="quiz-heading" tabindex="-1">Personality assessment</h2>
 
-  <!-- Quiz progress -->
-  <div
-    id="quiz-progress-container"
-    class="quiz-progress-container mt-4 mb-4"
-  >
-    <p id="question-counter" class="mb-2">
-      Question 1 of 30
-    </p>
-
-    <div class="progress">
-      <div
-        id="progress-bar"
-        class="progress-bar"
-        role="progressbar"
-        aria-label="Assessment progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-        style="width: 0%"
-      >
-        0%
+      <div id="quiz-progress-container" class="quiz-progress-container" hidden>
+        <div class="quiz-progress-header d-flex justify-content-between align-items-center mb-2">
+          <span id="question-counter" class="quiz-progress-label">Question 0 of 0</span>
+          <span id="progress-value" class="quiz-progress-label">0%</span>
+        </div>
+        <div class="progress quiz-progress" role="progressbar" aria-label="Assessment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar" style="width: 0%">0%</div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <div id="quiz-content">
-    <!-- Quiz content will be rendered here -->
-  </div>
-</section>
+      <div id="quiz-content">
+        <!-- Quiz content will be rendered here -->
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
